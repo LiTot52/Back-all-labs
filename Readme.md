@@ -12,7 +12,7 @@
 | 1   | Первый HTTP-сервер (Express / Flask)                      | 11 / рецепты     | [Readme-for-1lb.md](lab1-back/Readme-for-1lb.md) | готово |
 | 2   | HTTP-методы, CRUD-сервер, логирование запросов            | 11 / рецепты     | [Readme-for-2lb.md](lab2-back/Readme-for-2lb..md)| готово |
 | 3   | Маршрутизация, параметры пути и query-параметры           | 11 / рецепты     | [Readme-for-3lb.md](lab3-back/Readme-for-3lb.md) | готово |
-| 4   |  Основы SQL. Работа с SQLite  							  | 11 / рецепты     | [Readme-for-4lb.md](lab3-back/Readme-for-4lb.md) | В работе |
+| 4   | Основы SQL. Работа с SQLite                               | 11 / рецепты     | [Readme-for-4lb.md](lab4-back/Readme-for-4lb.md) | готово |
 
 
 
@@ -50,6 +50,15 @@ Back-all-labs/
 │   │   ├── app_individual.js   # Код индивидуального задания (рецепты)
 │   │   └── package.json        # Зависимости и скрипты Node.js
 │   └── Readme-for-3lb.md       # Отчёт по лабораторной работе №3
+├── lab4-back/
+│   ├── lab4-node/
+│   │   ├── node_modules/       # Библиотеки Node.js
+│   │   ├── app.js              # Базовый пример SQL-операций
+│   │   ├── app_individual.js   # Индивидуальное задание (рецепты и сложности)
+│   │   ├── init_db.sql         # Создание и заполнение таблиц SQLite
+│   │   ├── lab4.db             # Файл базы данных SQLite
+│   │   └── package.json        # Зависимости и скрипты Node.js
+│   └── Readme-for-4lb.md       # Отчёт по лабораторной работе №4
 ├── Link.txt
 └── Readme.md
 ```
@@ -90,6 +99,19 @@ Back-all-labs/
 | lab3-node/app_individual.js  | Индивидуальное задание (рецепты) на Express: параметры пути, query-параметры, вложенные маршруты, валидация  |
 | lab3-node/package.json       | Зависимости и скрипты Node.js (start, dev)                                                                   |
 | lab3-node/node_modules/      | Библиотеки Node.js                                                                                           |
+
+
+# lab4-back - Лабораторная №4
+
+| Файл/папка | Назначение |
+| ---------- | ---------- |
+| Readme-for-4lb.md | Отчёт по лабораторной работе №4 |
+| lab4-node/app.js | Базовый пример SQL-операций над таблицей городов |
+| lab4-node/app_individual.js | Индивидуальное задание (рецепты и сложность приготовления) |
+| lab4-node/init_db.sql | Создание и заполнение таблиц SQLite |
+| lab4-node/lab4.db | Файл базы данных SQLite |
+| lab4-node/package.json | Зависимости Node.js |
+| lab4-node/node_modules/ | Библиотеки Node.js |
 
 
 
