@@ -80,12 +80,14 @@ console.log(db.prepare('SELECT * FROM recipes WHERE title LIKE ?').all('%Сал�
 console.log('\n ---Время от 30 до 100 минут---');
 console.log(db.prepare('SELECT * FROM recipes WHERE time BETWEEN ? AND ?').all(30, 100));
 
+
+
 //! IN
 // console.log('\n ---Сложность: легко или сложно---');
 // console.log(db.prepare('SELECT * FROM recipes WHERE difficulty IN (?,?)').all('легко', 'сложно'));
 
 //! IN (join)
-console.log('\n ---Сложность: легко или сложно---');
+console.log('\n ---Сложность: легко и сложно---');
 console.log(db.prepare(`
   SELECT r.title, d.name AS difficulty 
   FROM recipes r
@@ -155,7 +157,7 @@ console.log(db.prepare(`
   SELECT d.name AS difficulty, COUNT(r.id) AS count
   FROM difficulty d
   JOIN recipes r ON r.difficulty_id = d.id
-  GROUP By d.name
+  GROUP BY d.name
   HAVING COUNT(r.id) > ?
   `).all(2));
 
@@ -187,5 +189,17 @@ console.log('После отката рецептов', db.prepare('SELECT COUNT
 //! INDEX 
 console.log('\n ---План запроса с индексом---');
 console.log(db.prepare('EXPLAIN QUERY PLAN SELECT * FROM recipes WHERE time > ?').all(50));
+
+
+
+
+
+
+console.log(db.prepare(`
+  SELECT r.title, d.name AS difficulty
+  FROM recipes r
+  JOIN difficulty d ON r.difficulty_id = d.id
+  WHERE d.name IN (?)
+  `).all('сложно'));
 
 db.close();
